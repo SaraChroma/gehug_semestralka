@@ -9,36 +9,23 @@
   <script defer src="data.js"></script>
   <script defer src="mapa.js"></script>
 </head>
-<script>
-  const layerHeadings = {
-    counts: "Počet firem na hexagon",
-    gi: "Shluky vysokých a nízkých počtů firem",
-    density: "Hustota firem na km²",
-  };
-
-  document.querySelectorAll('input[name="layer"]').forEach((input) => {
-    input.addEventListener("change", () => {
-      document.getElementById("legend-title").textContent =
-        layerHeadings[input.value];
-    });
-  });
-</script>
 <body>
   <header>
-    <p class="eyebrow">Jihomoravský kraj</p>
-    <h1>Geografická aglomerace</h1>
-    <p>Prostorové rozložení ekonomických subjektů podle registru RES</p>
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div><h1>Geografická aglomerace</h1><p>Jihomoravský kraj</p></div>
+    </div>
+    <nav aria-label="Navigace">
+      <a href="#mapa">Mapa</a>
+      <a href="#firmy">Firmy</a>
+      <a class="method-link" href="#metodika">Metodika</a>
+    </nav>
   </header>
   <main>
-    <section class="summary" aria-label="Souhrn analýzy">
-      <div><strong id="records"></strong><span>záznamů RES</span></div>
-      <div><strong id="cells"></strong><span>hexagonů</span></div>
-      <div><strong id="hot"></strong><span>významných buněk hot spotů</span></div>
-      <div><strong id="moran"></strong><span>globální Moranovo I</span></div>
-    </section>
-    <section class="workspace" aria-label="Interaktivní mapa a nastavení">
+    <section id="mapa" aria-label="Mapa koncentrace subjektů">
+      <div class="workspace" aria-label="Interaktivní mapa a nastavení">
       <div class="map">
-        <canvas tabindex="0" aria-label="Mapa Jihomoravského kraje. Posun šipkami, přiblížení klávesami plus a minus."></canvas>
+        <canvas id="atlas-map" tabindex="0" aria-label="Mapa Jihomoravského kraje. Posun šipkami, přiblížení klávesami plus a minus."></canvas>
         <div class="zoom" aria-label="Přiblížení mapy">
           <button type="button" id="plus" aria-label="Přiblížit">+</button>
           <button type="button" id="minus" aria-label="Oddálit">−</button>
@@ -62,8 +49,59 @@
         <div id="legend"></div>
         <div id="details" aria-live="polite"></div>
       </aside>
+      </div>
     </section>
-    <details class="method">
+  <section class="summary" aria-label="Souhrn analýzy">
+      <div><strong id="records"></strong><span>záznamů RES</span></div>
+      <div><strong id="cells"></strong><span>hexagonů</span></div>
+      <div><strong id="hot"></strong><span>hexagonů v hot spotech</span></div>
+      <div><strong id="moran"></strong><span>globální Moranovo I</span></div>
+    </section>
+    <section class="companies" id="firmy" aria-labelledby="firmy-title">
+      <div class="section-heading">
+        <h2 id="firmy-title">Velcí zaměstnavatelé</h2>
+        <p>Vybrané firmy podle registru RES. Rozmezí počtu zaměstnanců platí pro celou společnost, včetně pracovišť mimo uvedenou obec.</p>
+      </div>
+      <div class="companies-grid">
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Česká lékárna holding</h3>
+          <p class="industry">Velkoobchod a maloobchod</p>
+          <p class="employment">5 000–9 999 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Innomotics</h3>
+          <p class="industry">Zpracovatelský průmysl</p>
+          <p class="employment">3 000–3 999 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Kyndryl Client Center</h3>
+          <p class="industry">IT a telekomunikace</p>
+          <p class="employment">3 000–3 999 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Dopravní podnik města Brna</h3>
+          <p class="industry">Doprava a skladování</p>
+          <p class="employment">2 500–2 999 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Notino</h3>
+          <p class="industry">Velkoobchod a maloobchod</p>
+          <p class="employment">2 000–2 499 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Vyškov</p>
+          <h3>Lear Corporation Czech Republic</h3>
+          <p class="industry">Zpracovatelský průmysl</p>
+          <p class="employment">1 500–1 999 zaměstnanců</p>
+        </article>
+      </div>
+    </section>
+    <details class="method" id="metodika">
       <summary>Data a metodika</summary>
       <p>Ekonomické subjekty z RES byly agregovány do hexagonů o výšce 1,5 km v S‑JTSK. Do analýzy byly zahrnuty i buňky s nulovým počtem záznamů.</p>
       <p>Getis–Ord Gi* hledá shluky vysokých nebo nízkých počtů v okolí 6 km. Třídy významnosti zohledňují korekci FDR. Globální Moranovo I ukazuje kladnou prostorovou autokorelaci (p &lt; 0,001) při stejné vzdálenosti a řádkové standardizaci.</p>

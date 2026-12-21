@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní mapa koncentrace ekonomických subjektů v Jihomoravském kraji.">
+  <title>Geografická aglomerace · Jihomoravský kraj</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="mapa.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Jihomoravský kraj</p>
+    <h1>Geografická aglomerace</h1>
+    <p>Prostorové rozložení ekonomických subjektů podle registru RES</p>
+  </header>
+  <main>
+    <section class="summary" aria-label="Souhrn analýzy">
+      <div><strong id="records"></strong><span>záznamů RES</span></div>
+      <div><strong id="cells"></strong><span>hexagonů</span></div>
+      <div><strong id="hot"></strong><span>významných buněk hot spotů</span></div>
+      <div><strong id="moran"></strong><span>globální Moranovo I</span></div>
+    </section>
+    <section class="workspace" aria-label="Interaktivní mapa a nastavení">
+      <div class="map">
+        <canvas tabindex="0" aria-label="Mapa Jihomoravského kraje. Posun šipkami, přiblížení klávesami plus a minus."></canvas>
+        <div class="zoom" aria-label="Přiblížení mapy">
+          <button type="button" id="plus" aria-label="Přiblížit">+</button>
+          <button type="button" id="minus" aria-label="Oddálit">−</button>
+          <button type="button" id="reset">Celý kraj</button>
+        </div>
+        <output id="scale"></output>
+      </div>
+      <aside>
+        <fieldset>
+          <legend>Mapová vrstva</legend>
+          <label><input type="radio" name="layer" value="counts"> Počet subjektů</label>
+          <label><input type="radio" name="layer" value="gi" checked> Hot a cold spoty</label>
+          <label><input type="radio" name="layer" value="density"> Kernelová hustota</label>
+        </fieldset>
+        <fieldset id="radius" hidden>
+          <legend>Poloměr hustoty</legend>
+          <label><input type="radio" name="radius" value="0" checked> 2 km</label>
+          <label><input type="radio" name="radius" value="1"> 5 km</label>
+        </fieldset>
+        <h2>Legenda</h2>
+        <div id="legend"></div>
+        <div id="details" aria-live="polite"></div>
+      </aside>
+    </section>
+    <details class="method">
+      <summary>Data a metodika</summary>
+      <p>Ekonomické subjekty z RES byly agregovány do hexagonů o výšce 1,5 km v S‑JTSK. Do analýzy byly zahrnuty i buňky s nulovým počtem záznamů.</p>
+      <p>Getis–Ord Gi* hledá shluky vysokých nebo nízkých počtů v okolí 6 km. Třídy významnosti zohledňují korekci FDR. Globální Moranovo I ukazuje kladnou prostorovou autokorelaci (p &lt; 0,001) při stejné vzdálenosti a řádkové standardizaci.</p>
+      <p>Kernelová hustota pracuje s jednotkovou vahou záznamu, pixelem 250 m a společnou logaritmickou stupnicí pro oba poloměry. Vrstvy popisují koncentraci subjektů podle registru.</p>
+    </details>
+  </main>
+</body>
+</html>

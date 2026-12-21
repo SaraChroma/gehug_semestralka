@@ -9,6 +9,20 @@
   <script defer src="data.js"></script>
   <script defer src="mapa.js"></script>
 </head>
+<script>
+  const layerHeadings = {
+    counts: "Počet firem na hexagon",
+    gi: "Shluky vysokých a nízkých počtů firem",
+    density: "Hustota firem na km²",
+  };
+
+  document.querySelectorAll('input[name="layer"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      document.getElementById("legend-title").textContent =
+        layerHeadings[input.value];
+    });
+  });
+</script>
 <body>
   <header>
     <p class="eyebrow">Jihomoravský kraj</p>
@@ -44,7 +58,7 @@
           <label><input type="radio" name="radius" value="0" checked> 2 km</label>
           <label><input type="radio" name="radius" value="1"> 5 km</label>
         </fieldset>
-        <h2>Legenda</h2>
+        <h2 id="legend-title">Shluky vysokých a nízkých počtů firem</h2>
         <div id="legend"></div>
         <div id="details" aria-live="polite"></div>
       </aside>

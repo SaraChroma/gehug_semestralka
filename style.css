@@ -1,40 +1,80 @@
-:root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;color:#142c2b;background:#f3f6f5;--line:#d8e3de;--accent:#176854}
-*{box-sizing:border-box}
-body{margin:0}
-header{background:#102e2a;color:#fff;padding:2rem max(1.25rem,calc((100vw - 1300px)/2)) 2.2rem}
-header p{margin:0;color:#c5ded5}
-.eyebrow{font-size:.875rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
-h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.05em;margin:.45rem 0 .65rem}
-main{max-width:1340px;padding:1.25rem;margin:auto}
-.summary{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 1.25rem;border:1px solid var(--line);border-radius:12px;background:white}
-.summary div{padding:.75rem 1rem}
-.summary div+div{border-left:1px solid var(--line)}
-.summary strong,.summary span{display:block}
-.summary strong{font-size:1.65rem;letter-spacing:-.04em}
-.summary span{font-size:.875rem;color:#43605b}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 290px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
-.map{position:relative;min-height:570px;background:#e8eeed}
-canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
-canvas:active{cursor:grabbing}
-button,label,summary{cursor:pointer}
-button{font:inherit;font-weight:650;border:1px solid var(--line);border-radius:6px;padding:.3rem .6rem;color:#183d35;background:white}
-button:hover{background:#dff0e9}
-:focus-visible{outline:2px solid #207b64;outline-offset:2px}
-.zoom{position:absolute;top:14px;left:14px;display:flex;gap:.3rem}
-#scale{position:absolute;bottom:15px;left:15px;border-bottom:2px solid #203835;text-align:center;color:#142c2b;background:#ffffffd9;font-size:.8rem}
-aside{padding:1rem 1.15rem;border-left:1px solid var(--line)}
-fieldset{border:0;padding:0;margin:0 0 .9rem}
-legend,h2{font-weight:750;margin:0 0 .4rem;font-size:1rem}
-label{display:block;padding:.18rem 0}
-input{accent-color:var(--accent)}
-.swatch{display:inline-block;width:15px;height:15px;border:1px solid #142c2b26;border-radius:3px;margin-right:.45rem;vertical-align:-2px}
-.legend-row{display:flex;align-items:center;font-size:.875rem;margin:.2rem 0}
-.legend-count{margin-left:auto;color:#536760}
-.ramp{height:12px;border-radius:3px;background:linear-gradient(90deg,#f1eefb,#b8a5e3,#744db9,#361c70)}
-.range{display:flex;justify-content:space-between;font-size:.875rem}
-#details{border-top:1px solid var(--line);margin-top:1rem;padding-top:.75rem;font-size:.9rem}
-#details p{margin:.25rem 0}
-.method{margin-top:1rem;padding:.7rem 1rem;background:white;border:1px solid var(--line);border-radius:8px}
-.method summary{font-weight:700}
-.method p{max-width:78ch;margin:.5rem 0}
-@media(max-width:780px){.workspace{grid-template-columns:1fr}.map{min-height:440px}aside{border-left:0;border-top:1px solid var(--line)}.summary{grid-template-columns:repeat(2,1fr)}.summary div:nth-child(3){border-left:0}.summary div:nth-child(n+3){border-top:1px solid var(--line)}}
+:root {
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #172338;
+  background: #f5f7fa;
+  --line: #dce3eb;
+  --blue: #244ecc;
+  --muted: #53647b;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+header, main { width: min(96%, 1510px); margin: auto }
+header, .brand, nav, .zoom, .legend-row, .range { display: flex; align-items: center }
+header { justify-content: space-between; padding: 18px 0; gap: 12px }
+.brand { gap: 13px }
+.mark, .mark::before, .mark::after {
+  width: 20px; height: 23px; background: var(--blue);
+  clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+}
+.mark { position: relative; margin: 0 22px 16px 0; clip-path: none; background: transparent }
+.mark::before,.mark::after { content: ""; position: absolute }
+.mark::after { left: 19px; top: 11px; background: #6085ed }
+.brand::before { content: ""; position: absolute; width: 20px; height: 23px; margin-top: 31px; background: #8daafa; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%) }
+h1 { font-size: clamp(1.3rem,2.1vw,1.9rem); letter-spacing: -.045em; line-height: 1.15 }
+.brand p { font-size: .9rem; color: var(--muted); margin-top: 3px }
+nav { gap: 6px }
+nav a { text-decoration: none; color: #34445a; padding: 8px 15px; font-size: .94rem; font-weight: 600; border-radius: 8px }
+nav a:hover, button:hover, label:hover { background: #e8effb; color: var(--blue) }
+.workspace { display: grid; grid-template-columns: minmax(0,1fr) 315px; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: white; box-shadow: 0 6px 24px #17233808 }
+.map { position: relative; min-height: clamp(570px, calc(100svh - 215px), 890px); background-color: #e8eef5; background-image: radial-gradient(#bdcbd988 .9px, transparent 1px); background-size: 19px 19px }
+canvas { position: absolute; width: 100%; height: 100%; touch-action: none; cursor: grab }
+canvas:active { cursor: grabbing }
+.zoom { position: absolute; left: 18px; top: 18px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 9px #25344d18 }
+button, label, summary { cursor: pointer }
+button { font: inherit; background: white; border: 0; color: inherit; font-size: 1.25rem; font-weight: 600; min-width: 42px; height: 42px }
+button + button { border-left: 1px solid var(--line) }
+#reset { font-size: .88rem; padding: 0 14px }
+#scale { position: absolute; bottom: 18px; left: 20px; text-align: center; border-bottom: 2px solid currentColor; font-size: .82rem; background: #ffffffbd }
+aside { padding: 23px; border-left: 1px solid var(--line) }
+fieldset { padding: 0 0 18px; border: 0; border-bottom: 1px solid var(--line); margin: 0 0 18px; min-width: 0 }
+legend, h2 { font-size: 1.05rem; font-weight: 680; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 12px }
+label { display: flex; align-items: center; gap: 10px; border-radius: 9px; padding: 10px 12px; margin: 3px 0; font-size: .95rem }
+input { accent-color: var(--blue); width: 16px; height: 16px; margin: 0 }
+label:has(:checked) { background: #eaf0ff; color: #2149bf; font-weight: 650 }
+#radius label { display: inline-flex }
+.legend-row { font-size: .88rem; gap: 9px; min-height: 30px }
+.swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid #142c2b16 }
+.legend-count { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted) }
+.ramp { height: 12px; background: linear-gradient(90deg,#f1eefb,#b8a5e3,#744db9,#361c70); border-radius: 4px }
+.range { justify-content: space-between; font-size: .875rem }
+#details { margin-top: 18px; padding: 14px; border-radius: 10px; background: #f3f6fa; color: #40526b; font-size: .9rem }
+.summary { display: grid; grid-template-columns: repeat(4,1fr); margin: 22px 0 44px }
+.summary div { padding: 0 8%; display: grid }
+.summary div + div { border-left: 1px solid #cdd7e3 }
+.summary strong { font-size: clamp(1.5rem,2vw,2rem); letter-spacing: -.04em }
+.summary span, .section-heading p, .industry, .place { color: var(--muted); font-size: .93rem }
+.companies, .method { background: white; border-radius: 16px; padding: clamp(18px,3vw,40px); border: 1px solid var(--line) }
+.section-heading h2 { font-size: 1.75rem; margin-bottom: 6px }
+.section-heading p { max-width: 76ch }
+.companies-grid { margin-top: 24px }
+.company { display: grid; grid-template-columns: 2fr .8fr 1.7fr 1.35fr; gap: 15px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line) }
+.company h3 { grid-area: 1/1; font-size: 1rem }
+.employment { text-align: right; font-size: .94rem; font-weight: 600; font-variant-numeric: tabular-nums }
+.method { margin: 18px 0 40px; padding-block: 20px }
+summary { font-weight: 650 }
+.method p { max-width: 84ch; margin-top: 12px }
+:focus-visible { outline: 3px solid #476ee3; outline-offset: -3px }
+@media(max-width: 850px) {
+  header,main { width: 94% }
+  header { flex-wrap: wrap }
+  .workspace { grid-template-columns: 1fr }
+  .map { min-height: clamp(340px,75vw,560px) }
+  aside { border: 0; padding: 16px }
+  fieldset:first-child label { display: inline-flex; padding: 8px; font-size: .875rem }
+  .summary { grid-template-columns: 1fr 1fr; gap: 16px 0; margin-bottom: 24px }
+  .summary div:nth-child(3) { border: 0 }
+  .company { grid-template-columns: 1fr auto; gap: 4px 10px }
+  .industry,.employment { grid-column: 1/-1; text-align: left }
+  nav a { padding: 5px 10px }
+  .zoom { top: 10px; left: 10px }
+}

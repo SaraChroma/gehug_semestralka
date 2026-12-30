@@ -78,3 +78,28 @@ summary { font-weight: 650 }
   nav a { padding: 5px 10px }
   .zoom { top: 10px; left: 10px }
 }
+
+/* Keep the map viewport independent of legend and selection height. */
+html { scrollbar-gutter: stable }
+.layers { border-bottom: 1px solid var(--line); padding-bottom: 15px; margin-bottom: 18px }
+.layers summary { font-size: .95rem; color: var(--blue) }
+.layers label { padding: 6px 8px; font-size: .9rem }
+.layers label::after { content: ""; margin-left: auto; width: 23px; height: 3px; background: var(--swatch) }
+.layers label:has([data-overlay="prumysl"])::after,
+.layers label:has([data-overlay="komerce"])::after { height: 12px; border-radius: 2px }
+.layers a { color: var(--muted) }
+#proc table { font-size: .94rem }
+#proc th, #proc td { padding: 10px 12px; border-bottom: 1px solid var(--line) }
+#proc th { background: #edf2fb }
+#proc tr > :last-child { text-align: right; font-variant-numeric: tabular-nums }
+@media (min-width: 851px) {
+  .workspace { grid-template-rows: clamp(590px, calc(100svh - 160px), 890px) }
+  .map, aside { min-height: 0 }
+  aside { overflow-y: auto; scrollbar-gutter: stable; padding: 19px }
+  aside label { padding-block: 7px }
+}
+@media (max-width: 850px) {
+  nav { flex-wrap: wrap }
+  .map { height: clamp(340px,75vw,560px) }
+  aside { min-width: 0 }
+}

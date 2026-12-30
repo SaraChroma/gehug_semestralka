@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní mapa koncentrace ekonomických subjektů v Jihomoravském kraji.">
+  <title>Geografická aglomerace · Jihomoravský kraj</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="lisa.js"></script>
+  <script defer src="vrstvy.js"></script>
+  <script defer src="mapa.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div><h1>Geografická aglomerace</h1><p>Jihomoravský kraj</p></div>
+    </div>
+    <nav aria-label="Navigace">
+      <a href="#mapa">Mapa</a>
+      <a href="#firmy">Firmy</a>
+      <a href="#proc">Souvislosti</a>
+      <a class="method-link" href="#metodika">Metodika</a>
+    </nav>
+  </header>
+  <main>
+    <section id="mapa" aria-label="Mapa koncentrace subjektů">
+      <div class="workspace" aria-label="Interaktivní mapa a nastavení">
+      <div class="map">
+        <canvas id="atlas-map" tabindex="0" aria-label="Mapa Jihomoravského kraje. Posun šipkami, přiblížení klávesami plus a minus."></canvas>
+        <div class="zoom" aria-label="Přiblížení mapy">
+          <button type="button" id="plus" aria-label="Přiblížit">+</button>
+          <button type="button" id="minus" aria-label="Oddálit">−</button>
+          <button type="button" id="reset">Celý kraj</button>
+        </div>
+        <output id="scale"></output>
+      </div>
+      <aside>
+        <fieldset>
+          <legend>Mapová vrstva</legend>
+          <label><input type="radio" name="layer" value="counts"> Počet subjektů</label>
+          <label><input type="radio" name="layer" value="gi" checked> Hot a cold spoty</label>
+          <label><input type="radio" name="layer" value="density"> Kernelová hustota</label>
+          <label><input type="radio" name="layer" value="lisa"> Shluky v obcích (LISA)</label>
+        </fieldset>
+        <fieldset id="radius" hidden>
+          <legend>Poloměr hustoty</legend>
+          <label><input type="radio" name="radius" value="0" checked> 2 km</label>
+          <label><input type="radio" name="radius" value="1"> 5 km</label>
+        </fieldset>
+        <details class="layers">
+          <summary>Doprava a využití ploch</summary>
+          <label><input type="checkbox" data-overlay="dalnice"> Dálnice</label>
+          <label><input type="checkbox" data-overlay="silnice"> Hlavní silnice</label>
+          <label><input type="checkbox" data-overlay="zeleznice"> Železnice</label>
+          <label><input type="checkbox" data-overlay="prumysl"> Průmyslové plochy</label>
+          <label><input type="checkbox" data-overlay="komerce"> Komerční plochy</label>
+          <small><a href="https://www.openstreetmap.org/copyright">© přispěvatelé OpenStreetMap</a></small>
+        </details>
+        <h2 id="legend-title">Shluky vysokých a nízkých počtů firem</h2>
+        <div id="legend"></div>
+        <div id="details" aria-live="polite"></div>
+      </aside>
+      </div>
+    </section>
+  <section class="summary" aria-label="Souhrn analýzy">
+      <div><strong id="records"></strong><span>záznamů RES</span></div>
+      <div><strong id="cells"></strong><span>hexagonů</span></div>
+      <div><strong id="hot"></strong><span>hexagonů v hot spotech</span></div>
+      <div><strong id="moran"></strong><span>Moranovo I · hexagony</span></div>
+    </section>
+    <section class="companies" id="firmy" aria-labelledby="firmy-title">
+      <div class="section-heading">
+        <h2 id="firmy-title">Velcí zaměstnavatelé</h2>
+        <p>Vybrané firmy podle registru RES. Rozmezí počtu zaměstnanců platí pro celou společnost, včetně pracovišť mimo uvedenou obec.</p>
+      </div>
+      <div class="companies-grid">
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Česká lékárna holding</h3>
+          <p class="industry">Velkoobchod a maloobchod</p>
+          <p class="employment">5 000–9 999 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Innomotics</h3>
+          <p class="industry">Zpracovatelský průmysl</p>
+          <p class="employment">3 000–3 999 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Kyndryl Client Center</h3>
+          <p class="industry">IT a telekomunikace</p>
+          <p class="employment">3 000–3 999 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Dopravní podnik města Brna</h3>
+          <p class="industry">Doprava a skladování</p>
+          <p class="employment">2 500–2 999 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Brno</p>
+          <h3>Notino</h3>
+          <p class="industry">Velkoobchod a maloobchod</p>
+          <p class="employment">2 000–2 499 zaměstnanců</p>
+        </article>
+        <article class="company">
+          <p class="place">Vyškov</p>
+          <h3>Lear Corporation Czech Republic</h3>
+          <p class="industry">Zpracovatelský průmysl</p>
+          <p class="employment">1 500–1 999 zaměstnanců</p>
+        </article>
+      </div>
+    </section>
+    <section class="companies" id="proc" aria-labelledby="proc-title" style="margin-top:18px">
+      <div class="section-heading">
+        <h2 id="proc-title">Souvislosti mezi obcemi</h2>
+        <p>Počet obyvatel ve věku 15 a více let vysvětluje asi 97 % rozdílů v počtu subjektů mezi obcemi (v logaritmech). Fyzické osoby tvoří 69 % záznamů.</p>
+      </div>
+      <p style="margin:20px 0 8px"><strong>S čím souvisí počet subjektů na 1 000 obyvatel 15+</strong></p>
+      <div style="overflow-x:auto">
+        <table style="border-collapse:collapse;width:100%;max-width:760px;text-align:left">
+          <tr><th>Faktor</th><th>Souvislost při zohlednění ostatních</th><th>Koeficient β</th></tr>
+          <tr><td>Podíl vysokoškoláků</td><td>nejsilnější, kladná</td><td>0,43</td></tr>
+          <tr><td>Dojíždění za prací do obce</td><td>kladná</td><td>0,19</td></tr>
+          <tr><td>Vzdálenost od dálnice</td><td>dál od dálnice méně subjektů</td><td>−0,18</td></tr>
+          <tr><td>Vzdálenost od železnice</td><td>dál od železnice o něco více subjektů</td><td>0,13</td></tr>
+          <tr><td>Podíl průmyslových ploch</td><td>slabě záporná</td><td>−0,12</td></tr>
+          <tr><td>Podíl komerčních ploch</td><td>slabě kladná</td><td>0,04</td></tr>
+          <tr><td>Vzdálenost od Brna</td><td>blízká nule</td><td>0,00</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:16px;max-width:84ch">Vzdálenost od Brna se úzce překrývá se vzděláním, protože blíže k Brnu žije více vysokoškoláků. Obce typu HH jsou zároveň mnohem hustěji osídlené (medián 209 obyvatel 15+ na km² proti 63 u nevýznamných), takže jejich častější kontakt s dálnicí nebo průmyslem sám o sobě shlukování nevysvětluje.</p>
+      <p style="margin-top:12px;max-width:84ch;color:var(--muted)">Metoda: lineární regrese (OLS) se standardizovanými koeficienty pro 672 obcí (bez Březiny). Počet subjektů na obyvatele a vzdálenosti jsou logaritmované. Model s více faktory vysvětluje 27 % rozdílů v logaritmu počtu subjektů na 1 000 obyvatel ve věku 15+ a v reziduích zůstává prostorová autokorelace (Moranovo I = 0,15). Zdroje: RES, sčítání 2021, © přispěvatelé OpenStreetMap. Jde o souvislosti, ne o důkaz příčin.</p>
+    </section>
+    <details class="method" id="metodika">
+      <summary>Data a metodika</summary>
+      <p>Všechny vrstvy používají stejnou hranici Jihomoravského kraje. Ořez okrajových buněk upravuje pouze zobrazení. LISA porovnává hustotu subjektů v obci s okolím. HH a LL označují shluky podobných hodnot, HL a LH označují obce s odlišnou hodnotou oproti okolí.</p>
+      <p>Ekonomické subjekty z RES byly agregovány do hexagonů o výšce 1,5 km v S‑JTSK. Do analýzy byly zahrnuty i buňky s nulovým počtem záznamů.</p>
+      <p>Getis–Ord Gi* hledá shluky vysokých nebo nízkých počtů v okolí 6 km. Třídy významnosti zohledňují korekci FDR. Globální Moranovo I ukazuje kladnou prostorovou autokorelaci (p &lt; 0,001) při stejné vzdálenosti a řádkové standardizaci.</p>
+      <p>Kernelová hustota pracuje s jednotkovou vahou záznamu, pixelem 250 m a společnou logaritmickou stupnicí pro oba poloměry. Vrstvy popisují koncentraci subjektů podle registru.</p>
+      <p>Samostatná analýza v ArcGIS Pro za obce (hustota firem na km², sousedství přes hrany i rohy, řádková standardizace): globální Moranovo I = 0,383, očekávaná hodnota −0,001, z = 17,78, p &lt; 0,001. Výsledek ukazuje prostorové shlukování. Kvůli jiným jednotkám, proměnné a sousedství ho nelze přímo porovnávat s hodnotou za hexagony.</p>
+    </details>
+  </main>
+</body>
+</html>
